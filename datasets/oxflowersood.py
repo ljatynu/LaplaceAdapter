@@ -7,7 +7,7 @@ from dassl.data.datasets import DATASET_REGISTRY
 
 class OxflowersoodDataset(Dataset):
     def __init__(self, cfg):
-        root = os.path.abspath(os.path.expanduser(cfg.DATASET.ROOT)) if cfg.DATASET.ROOT else "/root/autodl-tmp/LA/data"
+        root = os.path.abspath(os.path.expanduser(cfg.DATASET.ROOT)) if cfg.DATASET.ROOT else os.path.abspath(os.path.expanduser(os.environ.get("LAPLACE_DATA_ROOT", "data")))
         self.transform = transforms.Compose([
             transforms.Resize((224, 224)),
             transforms.ToTensor(),

@@ -1,10 +1,12 @@
+import os
 import torch
-import trainers
 import multiprocessing
 import sys
 
-sys.path.insert(0, "/root/autodl-tmp/Dasslpytorch")
+if os.environ.get("DASSL_ROOT"):
+    sys.path.insert(0, os.path.abspath(os.path.expanduser(os.environ["DASSL_ROOT"])))
 
+import trainers
 from dassl.utils import setup_logger, set_random_seed, collect_env_info
 from dassl.config import get_cfg_default
 from dassl.engine import build_trainer
@@ -25,7 +27,6 @@ from PIL import ImageFile
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 
-import os
 
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "max_split_size_mb:32"
 torch.backends.cuda.matmul.allow_tf32 = False
@@ -335,7 +336,7 @@ if __name__ == "__main__":
 
             args = {
                 'dataset': dataset,
-                'root': "/root/autodl-tmp/LA/data",
+                'root': os.environ.get("LAPLACE_DATA_ROOT", "data"),
                 'num_shots': shot,
                 'output_dir': f"{trainer_name}/FINAL/debug/{dataset}/SGD_lr1e-1_B256_ep300/kl/{shot}shots/{seed}seed{ood_suffix}",
                 'resume': "",

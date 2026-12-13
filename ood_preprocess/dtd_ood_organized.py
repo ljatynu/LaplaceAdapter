@@ -2,8 +2,8 @@ import os
 import shutil
 
 # Set source and destination directories
-source_dir = '/root/autodl-tmp/LA/data/dtd-data'  # Use the original path directly
-destination_dir = '/root/autodl-tmp/LA/data/dtd-ood'  # Destination folder path
+source_dir = os.path.join(os.path.expanduser(os.environ.get('LAPLACE_DATA_ROOT', 'data')), 'dtd-data')  # Use the original path directly
+destination_dir = os.path.join(os.path.expanduser(os.environ.get('LAPLACE_DATA_ROOT', 'data')), 'dtd-ood')  # Destination folder path
 
 # Check if destination folder exists, create it if it doesn't
 if not os.path.exists(destination_dir):
@@ -20,7 +20,7 @@ for root, dirs, files in os.walk(source_dir):
     print(f"Checking subfolder: {root}")  # Print current subfolder path
     for file in files:
         print(f"Checking file: {file}")  # Print each file name
-        # Check if the file is an image (you can modify extensions based on your needs)
+        # Process supported image files only.
         if file.lower().endswith(('.jpg', '.jpeg', '.png', '.bmp', '.gif')):
             # Create new filename
             new_filename = f"{counter}.jpg"

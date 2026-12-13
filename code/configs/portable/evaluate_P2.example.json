@@ -1,0 +1,18 @@
+{
+  "schema": "LAPLACE_PORTABLE_RUN_V1",
+  "note": "Replay the recorded EuroSAT RN50 16-shot seed-1 temperature on a matching fitted run.",
+  "paths": {
+    "p2_csv": "../P2_completed_evaluation_temperatures.csv",
+    "execution_policy": "execution_policy.example.json"
+  },
+  "arguments": {
+    "phase": "evaluate",
+    "device": "cuda",
+    "output": "../../../local_runs/eurosat_RN50_shot16_seed1_LA",
+    "mc-samples": 1000,
+    "logical-batch": 256,
+    "evaluation-name": "recorded_P2",
+    "temperature": 0.6,
+    "temperature-condition": "historical_shared"
+  }
+}

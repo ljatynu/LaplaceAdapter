@@ -3,8 +3,8 @@ import shutil
 from torchvision import datasets
 
 # Set data storage path
-root = '/root/autodl-tmp/LA/data/cifar10-data'  # Dataset storage path
-new_root = '/root/autodl-tmp/LA/data/cifar-10-organized'  # New path
+root = os.path.join(os.path.expanduser(os.environ.get('LAPLACE_DATA_ROOT', 'data')), 'cifar10-data')  # Dataset storage path
+new_root = os.path.join(os.path.expanduser(os.environ.get('LAPLACE_DATA_ROOT', 'data')), 'cifar-10-organized')  # New path
 
 # Create new folder to store categories
 if not os.path.exists(new_root):

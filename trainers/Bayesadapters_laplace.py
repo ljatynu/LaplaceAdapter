@@ -20,7 +20,8 @@ from torch.nn import functional as F
 from torch.cuda.amp import GradScaler, autocast
 from torch.autograd.functional import jacobian
 import sys
-sys.path.insert(0, "/root/autodl-tmp/Dasslpytorch")
+if os.environ.get("DASSL_ROOT"):
+    sys.path.insert(0, os.path.abspath(os.path.expanduser(os.environ["DASSL_ROOT"])))
 
 
 
@@ -790,7 +791,7 @@ class LaplaceBayesADAPTER(TrainerXCostume):
                     "dataset": self.cfg.DATASET.NAME
                 }
                 torch.save(feat_data, feat_save_path)
-                print(f"\n✅ 特征已保存到: {feat_save_path}")
+                print(f"\nFeatures saved to: {feat_save_path}")
         else:
             print(f"\nFound cached feature file, loading directly: {feat_save_path}")
             feat_data = torch.load(feat_save_path, map_location="cpu")
@@ -1269,14 +1270,14 @@ class LaplaceBayesADAPTER(TrainerXCostume):
             confidence_file = osp.join(save_dir, f"cifar10_confidence_T{T:.1f}.txt")
             confidences_np = confidences.cpu().numpy()
             np.savetxt(confidence_file, confidences_np, fmt='%.6f')
-            print(f"✅ 置信度已保存到: {confidence_file}")
+            print(f"Confidence scores saved to: {confidence_file}")
 
-        print("\n=== 所有测试完成 ===")
+        print("\n=== Evaluation complete ===")
         print_gpu_memory("Test phase completed")
 
         elapsed = round(time.time() - self.time_start)
         elapsed = str(datetime.timedelta(seconds=elapsed))
-        print(f"总耗时: {elapsed}")
+        print(f"Elapsed time: {elapsed}")
         self.close_writer()
     
     def compute_confidence_penalty(self, logits, reduction='mean'):

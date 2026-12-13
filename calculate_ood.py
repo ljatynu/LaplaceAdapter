@@ -265,8 +265,8 @@ def calculate_shot_average_metrics(base_dir):
 
 # ===================== Main function execution =====================
 if __name__ == "__main__":
-    # Modify to your actual path
-    base_dir = '/root/autodl-tmp/LA/BayesAdapter/FINAL/debug/caltech101/SGD_lr1e-1_B256_ep300/kl'
+    # Directory containing the per-shot confidence files
+    base_dir = os.path.expanduser(os.environ['LAPLACE_OOD_RESULTS'])
 
     print("=" * 70)
     print("OOD Metric Calculation Script")

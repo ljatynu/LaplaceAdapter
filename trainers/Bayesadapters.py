@@ -12,7 +12,8 @@ import numpy as np
 import sys
 import pandas as pd
 
-sys.path.insert(0, "/root/autodl-tmp/Dasslpytorch")
+if os.environ.get("DASSL_ROOT"):
+    sys.path.insert(0, os.path.abspath(os.path.expanduser(os.environ["DASSL_ROOT"])))
 
 from dassl.engine import TRAINER_REGISTRY, SimpleTrainer
 from dassl.metrics import compute_accuracy
@@ -288,7 +289,7 @@ class AdapterMethod(nn.Module):
         self.anneal_rate = 1.0 / (self.total_epochs - self.anneal_start_epoch) if self.total_epochs > self.anneal_start_epoch else 0.0
         self.n_samples = cfg.TRAINER.BayesADAPTER.get('N_SAMPLES', DEBUG_N_SAMPLES if DEBUG_MODE else 50)
         
-        # 贝叶斯特定参数
+        # Bayesian parameters
         self.prior_sigma_init = cfg.TRAINER.BayesADAPTER.get('PRIOR_SIGMA_INIT', 0.01)
         self.posterior_sigma_init = cfg.TRAINER.BayesADAPTER.get('POSTERIOR_SIGMA_INIT', 0.01)
         
@@ -682,7 +683,7 @@ class BayesADAPTER(TrainerXCostume):
         self.best_model_state = None
         self.set_model_mode("eval")
 
-        # 特征保存目录
+        # Feature output directory
         feat_save_dir = osp.join(self.cfg.OUTPUT_DIR, "cached_features")
         os.makedirs(feat_save_dir, exist_ok=True)
         feat_filename = f"features_{self.cfg.DATASET.NAME}_shot{self.cfg.SHOT}_seed{self.cfg.SEED}.pt"
@@ -957,7 +958,7 @@ class BayesADAPTER(TrainerXCostume):
                 save_dir = osp.join(self.cfg.OUTPUT_DIR, "test_results")
                 os.makedirs(save_dir, exist_ok=True)
 
-                # File format: {dataset_name}_confidence_T{温度}.txt
+                # File format: {dataset_name}_confidence_T{temperature}.txt
                 # Note: calculate_ood.py reads "cifar10_confidence_T1.0.txt" and "Isunood_confidence_T1.0.txt"
                 confidence_file = osp.join(save_dir, f"{dataset_name}_confidence_T{T:.1f}.txt")
 
